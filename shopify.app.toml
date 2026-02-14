@@ -1,0 +1,29 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "331fdc97e1b76687bb82e2f01d07a67b"
+name = "teaforte-discount-app-preview"
+application_url = "https://forix-teaforte-discount-app-git-develop-jde-domaine.vercel.app"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_discounts,write_files,read_metaobject_definitions,read_metaobjects,read_products,write_discounts,write_metaobject_definitions,write_metaobjects"
+
+[auth]
+redirect_urls = [
+  "https://forix-teaforte-discount-app-git-develop-jde-domaine.vercel.app/auth/callback",
+  "https://forix-teaforte-discount-app-git-develop-jde-domaine.vercel.app/auth/shopify/callback",
+  "https://forix-teaforte-discount-app-git-develop-jde-domaine.vercel.app/api/auth/callback"
+]
+
+[webhooks]
+api_version = "2025-01"
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/uninstalled"
+
+[pos]
+embedded = false
