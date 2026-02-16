@@ -24,7 +24,7 @@ let hmrConfig;
 if (host === "localhost") {
   hmrConfig = {
     protocol: "ws",
-    host: "localhost",
+    host: "127.0.0.1",
     port: 64999,
     clientPort: 64999,
   };
@@ -43,6 +43,7 @@ export default defineConfig({
     cors: {
       preflightContinue: true,
     },
+    host: "0.0.0.0",
     port: Number(process.env.PORT || 3000),
     hmr: hmrConfig,
     fs: {

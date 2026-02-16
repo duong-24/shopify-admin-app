@@ -1,4 +1,4 @@
-import { prisma } from "~/lib/db.server";
+import { prisma } from "./db.server";
 
 export async function getOrCreateShop(domain: string) {
   let shop = await prisma.shop.findUnique({
