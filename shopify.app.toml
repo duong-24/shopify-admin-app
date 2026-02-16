@@ -1,8 +1,8 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
-client_id = "331fdc97e1b76687bb82e2f01d07a67b"
-name = "teaforte-discount-app-preview"
-application_url = "https://forix-teaforte-discount-app-git-develop-jde-domaine.vercel.app"
+client_id = "40a369c13c1b0051167be8432f716dfd"
+name = "Recipe Blog App"
+application_url = "https://blogchef-app.vercel.app"
 embedded = true
 
 [build]
@@ -14,9 +14,9 @@ scopes = "read_discounts,write_files,read_metaobject_definitions,read_metaobject
 
 [auth]
 redirect_urls = [
-  "https://forix-teaforte-discount-app-git-develop-jde-domaine.vercel.app/auth/callback",
-  "https://forix-teaforte-discount-app-git-develop-jde-domaine.vercel.app/auth/shopify/callback",
-  "https://forix-teaforte-discount-app-git-develop-jde-domaine.vercel.app/api/auth/callback"
+  "https://blogchef-app.vercel.app/auth/callback",
+  "https://blogchef-app.vercel.app/auth/shopify/callback",
+  "https://blogchef-app.vercel.app/api/auth/callback"
 ]
 
 [webhooks]
@@ -26,4 +26,4 @@ api_version = "2025-01"
   uri = "/webhooks/uninstalled"
 
 [pos]
-embedded = false
+embedded = false  

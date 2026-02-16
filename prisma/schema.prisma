@@ -1,23 +1,17 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
 generator client {
-  provider = "prisma-client"
-  output   = "../app/generated/prisma"
+  provider = "prisma-client-js"
 }
 
-// Note that some adapters may set a maximum length for the String type by default, please ensure your strings are long
-// enough when changing adapters.
-// See https://www.prisma.io/docs/orm/reference/prisma-schema-reference#string for more information
 datasource db {
   provider = "postgresql"
+  url      = env("POSTGRES_PRISMA_URL")
 }
 
 model Session {
-  id                  String    @id
+  id                  String   @id
   shop                String
   state               String
-  isOnline            Boolean   @default(false)
+  isOnline            Boolean  @default(false)
   scope               String?
   expires             DateTime?
   accessToken         String
@@ -25,10 +19,45 @@ model Session {
   firstName           String?
   lastName            String?
   email               String?
-  accountOwner        Boolean   @default(false)
+  accountOwner        Boolean  @default(false)
   locale              String?
-  collaborator        Boolean?  @default(false)
-  emailVerified       Boolean?  @default(false)
+  collaborator        Boolean? @default(false)
+  emailVerified       Boolean? @default(false)
   refreshToken        String?
   refreshTokenExpires DateTime?
+}
+
+model Shop {
+  id        String    @id @default(cuid())
+  domain    String    @unique
+  contents  Content[]
+  createdAt DateTime  @default(now())
+}
+
+model Content {
+  id        String         @id @default(cuid())
+  shopId    String
+  title     String
+  type      String
+  body      Json?
+  shop      Shop           @relation(fields: [shopId], references: [id])
+  mappings  ProductMapping[]
+  createdAt DateTime       @default(now())
+}
+
+model ProductMapping {
+  id        String   @id @default(cuid())
+  contentId String
+  productId String
+  variantId String?
+  position  Int?
+  content   Content  @relation(fields: [contentId], references: [id])
+}
+
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  shopId    String
+  contentId String?
+  eventType String
+  createdAt DateTime @default(now())
 }
